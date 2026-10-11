@@ -18,8 +18,8 @@ echo ""
 
 # Build macOS Intel
 echo "Building macOS Intel..."
-export CC_x86_64_apple_darwin=/mnt/Octopus/Code/osxcross/target/bin/x86_64-apple-darwin-clang-wrapper
-export CXX_x86_64_apple_darwin=/mnt/Octopus/Code/osxcross/target/bin/x86_64-apple-darwin-clang-wrapper
+export CC_x86_64_apple_darwin=/mnt/Harbor/Code/osxcross/target/bin/x86_64-apple-darwin-clang-wrapper
+export CXX_x86_64_apple_darwin=/mnt/Harbor/Code/osxcross/target/bin/x86_64-apple-darwin-clang-wrapper
 export CARGO_TARGET_X86_64_APPLE_DARWIN_LINKER=$CC_x86_64_apple_darwin
 cargo build --release --target x86_64-apple-darwin
 echo "✓ macOS Intel built"
@@ -27,8 +27,8 @@ echo ""
 
 # Build macOS Apple Silicon
 echo "Building macOS ARM64..."
-export CC_aarch64_apple_darwin=/mnt/Octopus/Code/osxcross/target/bin/aarch64-apple-darwin-clang-wrapper
-export CXX_aarch64_apple_darwin=/mnt/Octopus/Code/osxcross/target/bin/aarch64-apple-darwin-clang-wrapper
+export CC_aarch64_apple_darwin=/mnt/Harbor/Code/osxcross/target/bin/aarch64-apple-darwin-clang-wrapper
+export CXX_aarch64_apple_darwin=/mnt/Harbor/Code/osxcross/target/bin/aarch64-apple-darwin-clang-wrapper
 export CARGO_TARGET_AARCH64_APPLE_DARWIN_LINKER=$CC_aarch64_apple_darwin
 cargo build --release --target aarch64-apple-darwin
 echo "✓ macOS ARM64 built"
