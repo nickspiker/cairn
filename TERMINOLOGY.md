@@ -5,13 +5,13 @@ Clear, consistent vocabulary for cairn's version control concepts.
 ## Core Concepts
 
 ### State
-Repository state (`.cairn/state.vsf`)
+Repository state (one value in the vault, `.cairn/vault`)
 - Tracks the history of patches
 - Maintains current patch pointer
 - Stores file tree hashes
 
 ### Patch
-VSF file containing delta + metadata (`.cairn/patches/{hash}`)
+VSF document containing delta + metadata (one value in the vault, keyed by its hash)
 - Immutable snapshot of changes
 - Content-addressed by VSF provenance hash
 - Contains author, parent, timestamp, message, and operations
@@ -37,26 +37,25 @@ Chronological chain of patches
 Active patch (what working directory matches)
 - Marked with `(CURRENT)` in list output
 - Stored in state as `head` field
-- Can be moved via rollback
-- May differ from NEWEST if you've rolled back
+- Can be moved via jump
+- May differ from NEWEST if you've jumped back
 
 ### Newest
 Most recent patch chronologically
 - Marked with `(NEWEST)` in list output
 - Last element in patches array
-- May differ from CURRENT if you've rolled back
+- May differ from CURRENT if you've jumped back
 - When CURRENT == NEWEST, shown as `(CURRENT, NEWEST)`
 
 ### Collection
 The `.cairn/` directory
-- Contains all patches and state
+- Contains all patches and state, in one mirrored manifestus vault (since 2026-07-04; before that, loose `state.vsf` and `patches/` files)
 - Structure:
   ```
   .cairn/
-  ├── state.vsf       # Repository state
-  └── patches/        # Patch files (base64url names)
-      ├── vZIKTSs8UwuXOm6x...
-      └── 1eV7nXiZCbTHTjy1...
+  ├── vault           # Blobs, trees, patches, state and the pending snapshot
+  ├── vault.shadow    # The second mirror
+  └── lock            # Exclusive repository lock
   ```
 
 ### Tree
@@ -89,11 +88,13 @@ Create a new patch from current working directory
 - Generates VSF encoding with provenance hash
 - Updates state to point to new patch
 
-### Rollback
-Move current to a previous patch
-- Replays history from start to target patch
-- Overwrites working directory files
+### Jump
+Move current to another patch
+- Overwrites working directory files inside the tracked paths
 - Updates state pointer
+
+### Rollback
+Disabled pending redesign (`cairn rollback` returns an error); use jump
 
 ### List
 Display all patches in chronological order
@@ -112,7 +113,7 @@ Display details of a specific patch
 - ~~HEAD~~ → **CURRENT** (more intuitive)
 - ~~commit~~ → **patch** (emphasizes immutability)
 - ~~branch~~ → (not yet implemented)
-- ~~checkout~~ → **rollback** (clearer action)
+- ~~checkout~~ → **jump** (clearer action)
 - ~~staging~~ → (automatic on build)
 - ~~diff~~ → **delta** (when referring to stored changes)
 - ~~snapshot~~ → **state**

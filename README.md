@@ -32,23 +32,23 @@ Git shows 800 lines across 12 files. You spend 2 hours trying to undo changes. F
 ### CLI for agent use and those who prefer terminal commands
 
 ```bash
-# Install cargo-cairn (the build wrapper)
+# Install cairn (the CLI) and cargo-cairn (the build wrapper)
 cargo install cairn
 
 # Use it instead of cargo build
-cairn build
-cairn test
-cairn build --release
+cargo cairn build
+cargo cairn test
+cargo cairn build --release
 ```
 
-On first run, cairn auto-creates `.cairn/` - no init needed.
+On the first build, test, bench or run, `cargo cairn` auto-creates `.cairn/` - no init needed.
 
 ---
 
 ## How It Works
 
 ```bash
-$ cairn build
+$ cargo cairn build
 📸 Cairn: Snapshotting current state...
    Compiling myproject v0.0.0
     Finished dev [unoptimized + debuginfo] target(s) in 2.34s
@@ -122,14 +122,16 @@ This installs both `cairn` (CLI) and `cargo-cairn` (build wrapper).
 
 ```bash
 cairn list               # List all patches
-cairn show <patch-id>    # Show patch details
+cairn show <patch-id>    # Show patch details (5-word mnemonic or full base64url hash)
 cairn jump <patch-id>    # Switch to a different patch
 cairn clear              # Delete all patch history
 
-cairn build              # Build with auto-snapshot
-cairn test               # Test with auto-snapshot
-cairn run                # Run with auto-snapshot
-cairn build --release    # Any cargo args work
+cargo cairn build            # Build with auto-snapshot
+cargo cairn test             # Test with auto-snapshot
+cargo cairn run              # Run with auto-snapshot
+cargo cairn bench            # Bench with auto-snapshot
+cargo cairn build --release  # Any cargo args work
+cargo cairn check            # Any other cargo command passes thru with no snapshot
 ```
 
 ---
